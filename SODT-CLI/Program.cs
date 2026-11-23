@@ -20,8 +20,8 @@
 	internal class CLI
 	{
 		private readonly SodtClient client;
-		private readonly Dictionary<string, ICommand> commands;
-		private readonly Dictionary<string, string> aliases;
+		private readonly SortedDictionary<string, ICommand> commands;
+		private readonly SortedDictionary<string, string> aliases;
 		public CLI(SodtClient client)
 		{
 			this.client = client;
@@ -33,8 +33,8 @@
 				{"exit", "disconnect" },
 				{ "ex", "exchange" },
 				{ "s", "send" },
-				{ "ls", "list-sends" },
-				{ "lr", "list-receives" },
+				{ "ls", "list-send" },
+				{ "lr", "list-receive" },
 				{ "?", "help" },
 				{ "h", "help" },
 				{"aaa", "auto-accept-all" }
@@ -50,8 +50,8 @@
 				{ "exchange", new ExchangeKeyCommand() },
 				{ "send", new SendCommand() },
 				{ "debug", new SetDebugOutputCommand() },
-				{ "list-sends", new ListSendsCommand() },
-				{ "list-receives", new ListReceivesCommand() },
+				{ "list-send", new ListSendsCommand() },
+				{ "list-receive", new ListReceivesCommand() },
 				{"clear", new ClearCommand() },
 				{ "auto-accept-files", new AutoAcceptFileTransferCommand() },
 				{ "auto-accept-keys", new AutoAcceptKeyExchangeCommand() },

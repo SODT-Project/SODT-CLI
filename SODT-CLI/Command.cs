@@ -110,7 +110,7 @@ namespace SODT_CLI
 
 			//display the client list
 			string clients = string.Join(", ", client.ConnectedClients.Where(id => id != 1));
-			SmartConsole.WriteInfo($"Connected clients: {clients}");
+			SmartConsole.WriteInfo($"Connected clients: [ {clients} ]");
 		}
 	}
 	
@@ -361,7 +361,7 @@ namespace SODT_CLI
 	/// </summary>
 	internal class ListSendsCommand : ListCommand
 	{
-		public override string Description => "Lists the progress of file sends. Usage: list-sends. Press q to exit.";
+		public override string Description => "Displays the progress of files being sent. Usage: list-send. Press 'q' to exit.";
 
 		protected override int ShowProgressContent(SodtClient client)
 		{
@@ -385,7 +385,7 @@ namespace SODT_CLI
 	/// </summary>
 	internal class ListReceivesCommand : ListCommand
 	{
-		public override string Description => "Lists the progress of file receives. Usage: list-receives. Press q to exit.";
+		public override string Description => "Displays the progress of incoming file transfers. Usage: list-receive. Press 'q' to exit.";
 
 		protected override int ShowProgressContent(SodtClient client)
 		{
@@ -507,11 +507,11 @@ namespace SODT_CLI
 	/// </summary>
 	internal class ListAliasesCommand : ICommand
 	{
-		private readonly Dictionary<string, string> aliases;
+		private readonly IDictionary<string, string> aliases;
 
 		public string Description => "Lists all command aliases. Usage: list-aliases.";
 
-		public ListAliasesCommand(Dictionary<string, string> aliases)
+		public ListAliasesCommand(IDictionary<string, string> aliases)
 		{
 			this.aliases = aliases;
 		}
@@ -529,8 +529,8 @@ namespace SODT_CLI
 	/// </summary>
 	internal class HelpCommand : ICommand
 	{
-		private readonly Dictionary<string, ICommand> commands;
-		public HelpCommand(Dictionary<string, ICommand> commands)
+		private readonly IDictionary<string, ICommand> commands;
+		public HelpCommand(IDictionary<string, ICommand> commands)
 		{
 			this.commands = commands;
 		}
