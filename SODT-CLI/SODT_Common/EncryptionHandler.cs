@@ -8,6 +8,8 @@ namespace SODT_CLI.SODT_Common
 	/// </summary>
 	public static class EncryptionHandler
 	{
+		public static readonly ECCurve NamedCurve = ECCurve.NamedCurves.nistP384;
+		
 		/// <summary>
 		/// Encrypts a base message using AES-GCM and writes the resulting ciphertext, nonce, and tag into the final message span at the appropriate positions. <br></br>
 		/// </summary>
@@ -68,7 +70,7 @@ namespace SODT_CLI.SODT_Common
 		public static AesGcm GenerateSessionKey(ECDiffieHellman ownPublicKey, byte[] remotePublicKey)
 		{
 			//create shared secret
-			var otherPublicKey = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
+			var otherPublicKey = ECDiffieHellman.Create(NamedCurve);
 			otherPublicKey.ImportSubjectPublicKeyInfo(remotePublicKey, out _);
 			//do not use sharedSecret directly as key. Use a key derivation function to derive a key from the shared secret.
 			byte[] derivedKey = ownPublicKey.DeriveKeyFromHash(otherPublicKey.PublicKey, HashAlgorithmName.SHA256);
@@ -86,7 +88,7 @@ namespace SODT_CLI.SODT_Common
 		/// <returns>A string representing the shared phrase in the hex format "XX-XX-XX-XX-XX".</returns>
 		public static string GetSharedPhrase(ECDiffieHellman ownPublicKey, byte[] remotePublicKey)
 		{
-			var otherPublicKey = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
+			var otherPublicKey = ECDiffieHellman.Create(NamedCurve);
 			otherPublicKey.ImportSubjectPublicKeyInfo(remotePublicKey, out _);
 			byte[] derivedKey = ownPublicKey.DeriveKeyFromHash(otherPublicKey.PublicKey, HashAlgorithmName.SHA256);
 			return $"{derivedKey[0]:X2}-{derivedKey[4]:X2}-{derivedKey[8]:X2}-{derivedKey[16]:X2}-{derivedKey[31]:X2}";

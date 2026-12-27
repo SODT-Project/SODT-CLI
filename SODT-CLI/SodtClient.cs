@@ -217,14 +217,14 @@ namespace SODT_CLI
 		public async Task Connect(string host, int port, string ecdsaServerCertificatePem)
 		{
 
-			ecdsaServerCertificate = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+			ecdsaServerCertificate = ECDsa.Create(EncryptionHandler.NamedCurve);
 			ecdsaServerCertificate.ImportFromPem(ecdsaServerCertificatePem);
 			
 			await client.ConnectAsync(host, port);
 			_ = Receive(); // fire and forget. Receive will handle itself
 			
 			//send discovery key exchange
-			ecdhSessionKeyGenerators.Add(ServerId, ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256));
+			ecdhSessionKeyGenerators.Add(ServerId, ECDiffieHellman.Create(EncryptionHandler.NamedCurve));
 			byte[] ecdhPublicKey = ecdhSessionKeyGenerators[ServerId].ExportSubjectPublicKeyInfo();
 			Discovery discovery = Discovery.CreateRequest(ecdhPublicKey);
 			await SendUnencrypted(ServerId, discovery);
@@ -451,7 +451,7 @@ namespace SODT_CLI
 				return;
 			}
 			SmartConsole.WriteInfo($"Requesting key exchange with {targetId}.");
-			ecdhSessionKeyGenerators[targetId] = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
+			ecdhSessionKeyGenerators[targetId] = ECDiffieHellman.Create(EncryptionHandler.NamedCurve);
 			KeyExchange exchange = KeyExchange.CreateRequest(ecdhSessionKeyGenerators[targetId].ExportSubjectPublicKeyInfo());
 			await SendUnencrypted(targetId, exchange);
 		}
@@ -488,7 +488,7 @@ namespace SODT_CLI
 					}
 					lock (cryptoLock)
 					{
-						ecdhSessionKeyGenerators[remoteId] = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
+						ecdhSessionKeyGenerators[remoteId] = ECDiffieHellman.Create(EncryptionHandler.NamedCurve);
 						aesSessionKeys[remoteId] = EncryptionHandler.GenerateSessionKey(ecdhSessionKeyGenerators[remoteId], exchange.Key);
 						SmartConsole.WriteInfo($"Key exchange with {remoteId} accepted. Please check your shared phrase with the other client to verify the authenticity of the connection.");
 						SmartConsole.WriteInfo($"Shared phrase with client {remoteId}: {EncryptionHandler.GetSharedPhrase(ecdhSessionKeyGenerators[remoteId], exchange.Key)}");
