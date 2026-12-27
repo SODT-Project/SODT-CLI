@@ -57,7 +57,13 @@ namespace SODT_CLI
 				}
 				Thread.Sleep(20);
 			}
-			connectTask.Dispose();
+			try
+			{
+				connectTask.Dispose();
+			} catch
+			{
+				// intentional blank
+			}
 			SmartConsole.WriteError("Connection failed!");
 		}
 		private (string host, int port) ValidateArgs(params string[] args)
